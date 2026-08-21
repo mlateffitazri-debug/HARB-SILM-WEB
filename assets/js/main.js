@@ -222,7 +222,64 @@
   }());
 
   /* ----------------------------------------------------------------------
-     6. Contact form
+     6. Hero parallax — scroll depth + pointer drift
+        Layers declare their own factors via data-par / data-mouse. We write
+        --px/--py, which CSS feeds into `translate`; keyframes own `rotate`
+        and `scale`, so the two never overwrite each other.
+     ---------------------------------------------------------------------- */
+  (function heroParallax () {
+    var hero = $('#hero');
+    if (!hero || reduced) return;
+
+    var layers = $$('[data-par]', hero);
+    if (!layers.length) return;
+
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var mxT = 0, myT = 0;   // pointer target, normalised -0.5…0.5
+    var mx  = 0, my  = 0;   // eased actual
+    var running = false, rafId = null;
+
+    function frame () {
+      var depth = Math.min(window.scrollY || 0, hero.offsetHeight);
+      mx += (mxT - mx) * 0.06;
+      my += (myT - my) * 0.06;
+
+      for (var i = 0; i < layers.length; i++) {
+        var el  = layers[i];
+        var par = parseFloat(el.getAttribute('data-par'))   || 0;
+        var mo  = parseFloat(el.getAttribute('data-mouse')) || 0;
+        el.style.setProperty('--px', (mx * mo).toFixed(2) + 'px');
+        el.style.setProperty('--py', (depth * par + my * mo).toFixed(2) + 'px');
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function start () { if (!running) { running = true; frame(); } }
+    function stop  () {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(rafId);
+    }
+
+    if (canHover) {
+      window.addEventListener('mousemove', function (e) {
+        mxT = (e.clientX / window.innerWidth  - 0.5) * 2;
+        myT = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+    }
+
+    // Only burn frames while the hero is actually on screen.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries[0].isIntersecting ? start() : stop();
+      }, { threshold: 0 }).observe(hero);
+    } else {
+      start();
+    }
+  }());
+
+  /* ----------------------------------------------------------------------
+     7. Contact form
         No backend is wired up yet — the submission is composed into an email
         so the site is usable the moment it goes live. Swap the handler for a
         POST to your form endpoint when one exists.
@@ -281,7 +338,75 @@
   }());
 
   /* ----------------------------------------------------------------------
-     7. Footer year
+     8. Demo preview notice
+        DEMO BUILD ONLY — pops on every section change to route enquiries to
+        NXT BRN Digital. Delete this block and its markup for the live site.
+     ---------------------------------------------------------------------- */
+  (function demoNotice () {
+    var pop = $('#demoPop');
+    if (!pop) return;
+
+    var closeBtn = $('#demoPopClose');
+    var HIDE_AFTER = 6500;   // auto-dismiss
+    var MIN_GAP    = 1200;   // don't stack shows while scrolling fast
+    var hideTimer  = null;
+    var lastShown  = 0;
+    var dismissed  = false;  // "close" silences it until the next section change
+
+    function show () {
+      if (Date.now() - lastShown < MIN_GAP) return;
+      lastShown = Date.now();
+      clearTimeout(hideTimer);
+
+      pop.hidden = false;
+      requestAnimationFrame(function () { pop.classList.add('is-in'); });
+      hideTimer = setTimeout(hide, HIDE_AFTER);
+    }
+
+    function hide () {
+      clearTimeout(hideTimer);
+      pop.classList.remove('is-in');
+      // Wait out the transition before removing it from the a11y tree.
+      setTimeout(function () { if (!pop.classList.contains('is-in')) pop.hidden = true; }, 500);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () { dismissed = true; hide(); });
+    }
+
+    // Fire whenever a different section takes over the viewport.
+    var panels  = $$('section[id]');
+    var current = null;
+
+    function evaluate () {
+      var mid = window.innerHeight / 2;
+      var found = null;
+      for (var i = 0; i < panels.length; i++) {
+        var r = panels[i].getBoundingClientRect();
+        if (r.top <= mid && r.bottom >= mid) { found = panels[i].id; break; }
+      }
+      if (found && found !== current) {
+        current = found;
+        dismissed = false;   // a new screen re-arms the notice
+        show();
+      } else if (found && !dismissed && pop.hidden) {
+        // still on the same screen — leave it alone
+      }
+    }
+
+    var pending = false;
+    window.addEventListener('scroll', function () {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () { pending = false; evaluate(); });
+    }, { passive: true });
+
+    // First impression once the preloader clears.
+    setTimeout(function () { evaluate(); if (pop.hidden) show(); }, reduced ? 600 : 2600);
+  }());
+
+  /* ----------------------------------------------------------------------
+     9. Footer year
      ---------------------------------------------------------------------- */
   var year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
