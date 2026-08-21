@@ -1,0 +1,13 @@
+{
+  "name": "Harb Silm Resources Sdn Bhd",
+  "short_name": "Harb Silm",
+  "description": "Consultancy, construction, import & export, manpower, travel and facility management in Malaysia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#00052F",
+  "theme_color": "#031FE0",
+  "icons": [
+    { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
