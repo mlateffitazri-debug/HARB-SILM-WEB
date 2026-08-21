@@ -44,9 +44,25 @@ assets/img/           Logo, photography, team portraits, icons
 - `prefers-reduced-motion` and print stylesheets
 - SEO meta, Open Graph, JSON-LD `Organization` schema
 
+## Demo mode
+
+This build ships a **demo preview notice** that pops on every section change,
+plus a persistent WhatsApp button, both routing to NXT BRN Digital.
+
+To remove for the live site, delete these three blocks:
+
+| File | Block |
+|---|---|
+| `index.html` | `<!-- DEMO PREVIEW NOTICE -->` through the `.wa-fab` anchor |
+| `assets/css/style.css` | `DEMO PREVIEW NOTICE + WHATSAPP FAB` section |
+| `assets/js/main.js` | module `8. Demo preview notice` |
+
+Nothing else depends on them.
+
 ## Before going live
 
-1. **Contact email** — `assets/js/main.js` uses a placeholder (`info@harbsilm.com`).
+1. **Remove demo mode** — see the table above.
+2. **Contact email** — `assets/js/main.js` uses a placeholder (`info@harbsilm.com`).
    Replace it, or point the form at a real endpoint.
-2. **Canonical URL** — update `og:url` / JSON-LD `url` in `index.html`.
-3. Bump the `?v=` query on the CSS/JS links when deploying changes.
+3. **Canonical URL** — update `og:url` / JSON-LD `url` in `index.html`.
+4. Bump the `?v=` query on the CSS/JS links when deploying changes.
