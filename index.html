@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="preload" as="image" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/css/style.css?v=1.5">
+<link rel="stylesheet" href="assets/css/style.css?v=1.6">
 
 <script type="application/ld+json">
 {
@@ -39,12 +39,12 @@
   "logo": "assets/img/logo.svg",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "No. C-2-5, Jalan 2/42A, Mega Phoenix, Off Jalan Cheras, KM 10",
+    "streetAddress": "No. C-2-5, Jalan 2/42A, Megan Phoenix, Off Jalan Cheras, KM 10",
     "postalCode": "56000",
     "addressLocality": "Kuala Lumpur",
     "addressCountry": "MY"
   },
-  "telephone": "+60173403063",
+  "telephone": ["+60173403063", "+601135185465", "+601123550532"],
   "areaServed": "MY"
 }
 </script>
@@ -587,7 +587,7 @@
       </article>
       <article class="info__item reveal" data-delay="1">
         <h3>Head Office</h3>
-        <p>No. C-2-5, Jalan 2/42A, Mega Phoenix,<br>Off Jalan Cheras, KM 10,<br>56000 Kuala Lumpur, Malaysia</p>
+        <p>No. C-2-5, Jalan 2/42A, Megan Phoenix,<br>Off Jalan Cheras, KM 10,<br>56000 Kuala Lumpur, Malaysia</p>
       </article>
       <article class="info__item reveal" data-delay="2">
         <h3>Legal Advisers</h3>
@@ -622,29 +622,59 @@
 
     <div class="contact">
       <div class="contact__details">
-        <a class="contact__row reveal" href="https://maps.google.com/?q=Mega+Phoenix+Jalan+Cheras+KM10+56000+Kuala+Lumpur" target="_blank" rel="noopener">
+        <a class="contact__row reveal" href="https://maps.google.com/?q=Megan+Phoenix+Jalan+Cheras+KM10+56000+Kuala+Lumpur" target="_blank" rel="noopener">
           <span class="contact__ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
           </span>
           <span>
             <b>Head Office</b>
-            No. C-2-5, Jalan 2/42A, Mega Phoenix, Off Jalan Cheras,<br>KM 10, 56000 Kuala Lumpur, Malaysia
+            No. C-2-5, Jalan 2/42A, Megan Phoenix, Off Jalan Cheras,<br>KM 10, 56000 Kuala Lumpur, Malaysia
           </span>
         </a>
 
-        <a class="contact__row reveal" data-delay="1" href="tel:+60173403063">
+        <div class="contact__row contact__row--phones reveal" data-delay="1">
           <span class="contact__ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v4a1 1 0 0 1-1.1 1A17 17 0 0 1 3 5.1 1 1 0 0 1 4 4Z"/></svg>
           </span>
-          <span><b>Phone</b>+6017-340 3063</span>
-        </a>
-
-        <a class="contact__row reveal" data-delay="2" href="https://wa.me/60173403063" target="_blank" rel="noopener">
-          <span class="contact__ico contact__ico--wa" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.6-4.9c-.6-1-.9-1.9-.9-2.7 0-.8.4-1.5.8-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a8 8 0 0 0 3.6 3.1c.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .1 0 .7-.2 1.3Z"/></svg>
-          </span>
-          <span><b>WhatsApp</b>+6017-340 3063</span>
-        </a>
+          <div class="phones">
+            <b>Phone &amp; WhatsApp</b>
+            <ul class="phones__list">
+            <li class="phone">
+              <span class="phone__num">+6017-340 3063</span>
+              <span class="phone__acts">
+                <a class="phone__btn phone__btn--call" href="tel:+60173403063" aria-label="Call +6017-340 3063">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v4a1 1 0 0 1-1.1 1A17 17 0 0 1 3 5.1 1 1 0 0 1 4 4Z"/></svg>Call
+                </a>
+                <a class="phone__btn phone__btn--wa" href="https://wa.me/60173403063" target="_blank" rel="noopener" aria-label="WhatsApp +6017-340 3063">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.6-4.9c-.6-1-.9-1.9-.9-2.7 0-.8.4-1.5.8-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a8 8 0 0 0 3.6 3.1c.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .1 0 .7-.2 1.3Z"/></svg>WhatsApp
+                </a>
+              </span>
+            </li>
+            <li class="phone">
+              <span class="phone__num">+6011-3518 5465</span>
+              <span class="phone__acts">
+                <a class="phone__btn phone__btn--call" href="tel:+601135185465" aria-label="Call +6011-3518 5465">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v4a1 1 0 0 1-1.1 1A17 17 0 0 1 3 5.1 1 1 0 0 1 4 4Z"/></svg>Call
+                </a>
+                <a class="phone__btn phone__btn--wa" href="https://wa.me/601135185465" target="_blank" rel="noopener" aria-label="WhatsApp +6011-3518 5465">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.6-4.9c-.6-1-.9-1.9-.9-2.7 0-.8.4-1.5.8-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a8 8 0 0 0 3.6 3.1c.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .1 0 .7-.2 1.3Z"/></svg>WhatsApp
+                </a>
+              </span>
+            </li>
+            <li class="phone">
+              <span class="phone__num">+6011-2355 0532</span>
+              <span class="phone__acts">
+                <a class="phone__btn phone__btn--call" href="tel:+601123550532" aria-label="Call +6011-2355 0532">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v4a1 1 0 0 1-1.1 1A17 17 0 0 1 3 5.1 1 1 0 0 1 4 4Z"/></svg>Call
+                </a>
+                <a class="phone__btn phone__btn--wa" href="https://wa.me/601123550532" target="_blank" rel="noopener" aria-label="WhatsApp +6011-2355 0532">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.6-4.9c-.6-1-.9-1.9-.9-2.7 0-.8.4-1.5.8-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a8 8 0 0 0 3.6 3.1c.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .1 0 .7-.2 1.3Z"/></svg>WhatsApp
+                </a>
+              </span>
+            </li>
+            </ul>
+          </div>
+        </div>
 
         <div class="contact__hours reveal" data-delay="3">
           <b>Business Hours</b>
@@ -740,9 +770,10 @@
     <div class="footer__col">
       <h4>Contact</h4>
       <ul class="footer__contact">
-        <li>No. C-2-5, Jalan 2/42A, Mega Phoenix,<br>Off Jalan Cheras, KM 10,<br>56000 Kuala Lumpur, Malaysia</li>
-        <li><a href="tel:+60173403063">+6017-340 3063</a></li>
-        <li><a href="https://wa.me/60173403063" target="_blank" rel="noopener">WhatsApp +6017-340 3063</a></li>
+        <li>No. C-2-5, Jalan 2/42A, Megan Phoenix,<br>Off Jalan Cheras, KM 10,<br>56000 Kuala Lumpur, Malaysia</li>
+        <li><a href="tel:+60173403063">+6017-340 3063</a> · <a href="https://wa.me/60173403063" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="tel:+601135185465">+6011-3518 5465</a> · <a href="https://wa.me/601135185465" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="tel:+601123550532">+6011-2355 0532</a> · <a href="https://wa.me/601123550532" target="_blank" rel="noopener">WhatsApp</a></li>
       </ul>
     </div>
   </div>
@@ -764,6 +795,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg>
 </a>
 
-<script src="assets/js/main.js?v=1.5"></script>
+<script src="assets/js/main.js?v=1.6"></script>
 </body>
 </html>

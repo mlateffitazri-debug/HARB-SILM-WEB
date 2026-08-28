@@ -800,6 +800,47 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   display:block; font-family:var(--font-display); font-size:.72rem; font-weight:600;
   letter-spacing:.16em; text-transform:uppercase; color:var(--slate); margin-bottom:.25em;
 }
+/* Phone list — each number offers Call or WhatsApp so mobile visitors choose */
+.contact__row--phones{ align-items:flex-start; cursor:default; }
+.contact__row--phones:hover{ transform:none; }
+.phones{ flex:1; min-width:0; }
+.phones > b{
+  display:block; font-family:var(--font-display); font-size:.72rem; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--slate); margin-bottom:.7em;
+}
+.phones__list{ display:flex; flex-direction:column; gap:.65rem; }
+.phone{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.75rem; flex-wrap:wrap;
+}
+.phone__num{
+  font-size:.95rem; font-weight:500; color:var(--ink);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.phone__acts{ display:flex; gap:.4rem; }
+.phone__btn{
+  display:inline-flex; align-items:center; gap:.35rem;
+  padding:.38rem .8rem; border-radius:999px;
+  font-family:var(--font-display); font-size:.74rem; font-weight:600;
+  border:1.5px solid var(--line); background:var(--paper);
+  white-space:nowrap;
+  transition:background-color .25s var(--ease), color .25s var(--ease),
+             border-color .25s var(--ease), transform .25s var(--ease);
+}
+.phone__btn svg{ width:14px; height:14px; flex:none; }
+.phone__btn--call{ color:var(--blue); border-color:rgba(3,31,224,.28); }
+.phone__btn--call:hover{ background:var(--blue); color:#fff; border-color:var(--blue); transform:translateY(-2px); }
+.phone__btn--wa{ color:#128C4A; border-color:rgba(18,140,74,.28); }
+.phone__btn--wa:hover{ background:#128C4A; color:#fff; border-color:#128C4A; transform:translateY(-2px); }
+
+/* Narrow phones: stack the number above full-width actions so taps are easy */
+@media (max-width:430px){
+  .phone{ flex-direction:column; align-items:stretch; gap:.45rem; }
+  .phone__acts{ gap:.5rem; }
+  /* .7rem padding lands the tap target at ~44px, the accessible minimum */
+  .phone__btn{ flex:1; justify-content:center; padding:.7rem .8rem; font-size:.78rem; }
+}
+
 .contact__hours{ padding-top:1.5rem; }
 .contact__hours b{
   display:block; font-family:var(--font-display); font-size:.72rem; font-weight:600;
