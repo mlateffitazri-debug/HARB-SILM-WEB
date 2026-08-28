@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="preload" as="image" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/css/style.css?v=1.4">
+<link rel="stylesheet" href="assets/css/style.css?v=1.5">
 
 <script type="application/ld+json">
 {
@@ -652,7 +652,17 @@
         </div>
       </div>
 
-      <form class="contact__form reveal" data-delay="2" id="contactForm" novalidate>
+      <!-- Netlify Forms: submissions are captured on deploy and emailed on.
+           Recipients are configured in the Netlify dashboard (see README). -->
+      <form class="contact__form reveal" data-delay="2" id="contactForm"
+            name="enquiry" method="POST" action="/"
+            data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="enquiry">
+        <p class="hp" hidden>
+          <label>Leave this field empty
+            <input name="bot-field" tabindex="-1" autocomplete="off">
+          </label>
+        </p>
         <div class="field">
           <label for="cf-name">Full name</label>
           <input type="text" id="cf-name" name="name" required autocomplete="name" placeholder="Your name">
@@ -743,10 +753,17 @@
   </div>
 </footer>
 
+<!-- Floating WhatsApp contact -->
+<a class="wa-fab" href="https://wa.me/60173403063" target="_blank" rel="noopener"
+   aria-label="Chat with Harb Silm Resources on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.6-4.9c-.6-1-.9-1.9-.9-2.7 0-.8.4-1.5.8-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a8 8 0 0 0 3.6 3.1c.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .1 0 .7-.2 1.3Z"/></svg>
+  <span class="wa-fab__pulse" aria-hidden="true"></span>
+</a>
+
 <a href="#hero" class="to-top" id="toTop" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg>
 </a>
 
-<script src="assets/js/main.js?v=1.4"></script>
+<script src="assets/js/main.js?v=1.5"></script>
 </body>
 </html>

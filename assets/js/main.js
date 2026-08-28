@@ -280,16 +280,16 @@
 
   /* ----------------------------------------------------------------------
      7. Contact form
-        No backend is wired up yet — the submission is composed into an email
-        so the site is usable the moment it goes live. Swap the handler for a
-        POST to your form endpoint when one exists.
+        Posts to Netlify Forms over AJAX so the visitor stays on the page.
+        Recipients are set in the Netlify dashboard, not here. If JS is off,
+        the plain form POST still works — Netlify shows its own success page.
      ---------------------------------------------------------------------- */
   (function contactForm () {
     var form = $('#contactForm');
     var note = $('#formNote');
     if (!form) return;
 
-    var OFFICE_EMAIL = 'info@harbsilm.com'; // TODO: confirm the live address
+    var btn = form.querySelector('button[type="submit"]');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -311,22 +311,30 @@
         return;
       }
 
-      var d = new FormData(form);
-      var body = [
-        'Name: '    + d.get('name'),
-        'Email: '   + d.get('email'),
-        'Phone: '   + (d.get('phone') || '—'),
-        'Service: ' + d.get('service'),
-        '',
-        d.get('message')
-      ].join('\n');
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      note.textContent = '';
+      note.className = 'form-note';
 
-      window.location.href = 'mailto:' + OFFICE_EMAIL +
-        '?subject=' + encodeURIComponent('Website enquiry — ' + d.get('service')) +
-        '&body='    + encodeURIComponent(body);
+      function restore () {
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      }
 
-      note.textContent = 'Opening your email app to send the enquiry…';
-      note.className = 'form-note is-ok';
+      fetch(form.getAttribute('action') || '/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        restore();
+        note.textContent = 'Thank you — your enquiry has been sent. We will be in touch shortly.';
+        note.className = 'form-note is-ok';
+      }).catch(function () {
+        restore();
+        note.textContent = 'Sorry, that did not send. Please WhatsApp us on +6017-340 3063.';
+        note.className = 'form-note is-err';
+      });
     });
 
     // Clear the invalid state as soon as the visitor starts fixing it.

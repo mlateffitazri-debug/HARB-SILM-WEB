@@ -44,9 +44,29 @@ assets/img/           Logo, photography, team portraits, icons
 - `prefers-reduced-motion` and print stylesheets
 - SEO meta, Open Graph, JSON-LD `Organization` schema
 
+## Contact form
+
+The form posts to **Netlify Forms** (form name: `enquiry`). Submissions are
+stored in the Netlify dashboard and emailed on. JS submits over AJAX so the
+visitor stays on the page; with JS disabled the plain POST still works.
+
+**Recipients are configured in Netlify, not in this repo.** Netlify sends one
+notification per configured address — there is no CC field — so add both:
+
+> Netlify → your site → **Forms** → **Form notifications** → *Add notification*
+> → *Email notification* → pick the `enquiry` form.
+
+Add one for **nolanaziz@yahoo.com** and a second for
+**harbslim.resources@gmail.com**. Both then receive every enquiry
+automatically.
+
+A hidden `bot-field` honeypot is wired up for spam filtering.
+
 ## Before going live
 
-1. **Contact email** — `assets/js/main.js` uses a placeholder (`info@harbsilm.com`).
-   Replace it, or point the form at a real endpoint.
+1. **Add the two form notification recipients** in Netlify — see above. Until
+   that is done, submissions are captured but nobody is emailed.
 2. **Canonical URL** — update `og:url` / JSON-LD `url` in `index.html`.
 3. Bump the `?v=` query on the CSS/JS links when deploying changes.
+4. Optionally switch off the Netlify HUD badge in the site settings — the CSS
+   hides it, but the setting also stops the script loading.
