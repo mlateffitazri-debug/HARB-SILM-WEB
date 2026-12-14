@@ -254,3 +254,6 @@ b,strong{ font-weight:600; }
   .person{ border-radius:0; }
   .person__photo,.person--sm .person__photo{ border-radius:0; }
 }
+
+/* Support staff: four portraits */
+@media (min-width:901px){ .team--staff{ grid-template-columns:repeat(4, 1fr); max-width:980px; margin-inline:auto; } }
